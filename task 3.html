@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Background Color</title>
+
+  <!-- Google Font: Marck Script -->
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&display=swap" rel="stylesheet">
+  
+  <!-- Monoid Font via CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/larsenwork/monoid@master/Monoid.css">
+
+  <style>
+    body {
+      text-align: center;
+      padding: 50px;
+      font-family: 'Marck Script', cursive;
+      transition: background-color 0.4s ease;
+    }
+
+    #colorButton {
+      padding: 15px 30px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #444;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Monoid', monospace;
+    }
+
+    .arrow {
+      font-size: 40px;
+      margin: 20px 0;
+      color: #444;
+    }
+
+    h1 {
+      font-family: 'Marck Script', cursive;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Click the Button to Change Background Color</h1>
+  <div class="arrow">👇</div>
+  <button id="colorButton">Change Color</button>
+  <script>
+  function getRandomColor() {
+    const hue = Math.floor(Math.random() * 360);
+    const saturation = Math.floor(Math.random() * 50) + 50;
+    const lightness = Math.floor(Math.random() * 40) + 40;
+    return `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+  }
+
+  document.getElementById("colorButton").addEventListener("click", function () {
+    document.body.style.backgroundColor = getRandomColor();
+  });
+</script>
+
+
+  
+
+</body>
+</html>

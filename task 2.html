@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Innovexa | Home</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8f9fa;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    .navbar-brand {
+      font-weight: 600;
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 1rem;
+      transition: color 0.3s ease;
+    }
+
+    .nav-link:hover {
+      color: #ffc800 !important;
+    }
+
+    section {
+      padding: 100px 20px;
+    }
+
+    .animate-fade {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar Start -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand text-warning" href="#">
+      <i class="bi bi-rocket-takeoff-fill"></i> Innovexa
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+      aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNavbar">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active text-white" href="#home"><i class="bi bi-house-door-fill"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#about"><i class="bi bi-person-circle"></i> About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#services"><i class="bi bi-gear-fill"></i> Services</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle text-white" href="#" id="portfolioDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-briefcase-fill"></i> Portfolio
+          </a>
+          <ul class="dropdown-menu dropdown-menu-dark">
+            <li><a class="dropdown-item" href="#portfolio">Web Design</a></li>
+            <li><a class="dropdown-item" href="#portfolio">UI/UX</a></li>
+            <li><a class="dropdown-item" href="#portfolio">Projects</a></li>
+            <li><a class="dropdown-item" href="#portfolio">24/7 Solving</a></li>
+          </ul>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#contact"><i class="bi bi-envelope-fill"></i> Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- Navbar End -->
+
+<!-- Sections -->
+<section id="home" class="bg-light animate-fade">
+  <div class="container text-center">
+    <h1>Welcome to Innovexa</h1>
+    <p>Your digital future starts here.</p>
+  </div>
+</section>
+
+<section id="about" class="bg-white animate-fade">
+  <div class="container text-center">
+    <h2>About Us</h2>
+    <p>We are a creative agency providing digital solutions to help brands grow and thrive.</p>
+  </div>
+</section>
+
+<section id="services" class="bg-light animate-fade">
+  <div class="container text-center">
+    <h2>Our Services</h2>
+    <ul class="list-unstyled">
+      <li><i class="bi bi-code-slash"></i> Web Development</li>
+      <li><i class="bi bi-brush"></i> UI/UX Design</li>
+      <li><i class="bi bi-bar-chart-fill"></i> SEO Optimization</li>
+      <li><i class="bi bi-clock-fill"></i> 24/7 Solving</li>
+    </ul>
+  </div>
+</section>
+
+<section id="portfolio" class="bg-white animate-fade">
+  <div class="container text-center">
+    <h2>Portfolio</h2>
+    <p>Here are a few past projects that showcase our skills and creativity.</p>
+  </div>
+</section>
+
+<section id="contact" class="bg-light animate-fade">
+  <div class="container text-center">
+    <h2>Contact Us</h2>
+    <p>Email us at <strong>info@innovexa74.com</strong> or reach out via social media.</p>
+  </div>
+</section>
+
+<!-- Bootstrap JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Scroll Animation Trigger -->
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-fade');
+      }
+    });
+  });
+
+  document.querySelectorAll('section').forEach(section => {
+    observer.observe(section);
+  });
+</script>
+</body>
+</html>
